@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risikoanalyse 2026</title>
+
+<!-- =====================================================================
+     RISIKOANALYSE 2026  ·  interaktive Bewerbungs-Beilage  ·  Jens Meyer
+     =====================================================================
+
+     >>> SO BEARBEITEST DU DIESE DATEI <<<
+
+     Alle Texte stehen UNTEN im Bereich  "DATEN — HIER BEARBEITEN".
+     Du musst nichts am Layout oder am Code darunter anfassen.
+
+     Vier Regeln, dann bleibt alles heil:
+       1) Text immer NUR zwischen den Anfuehrungszeichen "..." aendern.
+       2) Anfuehrungszeichen " und das Komma am Zeilenende STEHEN LASSEN.
+       3) Listen (planung / ausfuehrung): jeder Punkt ein eigenes "...",
+          mit Komma getrennt.  Beispiel:  ["Punkt eins", "Punkt zwei"]
+       4) impact / zeit / finanz: nur  "Niedrig" , "Mittel"  oder  "Hoch".
+
+       WICHTIG: KEINE doppelten Anfuehrungszeichen " im Text selbst.
+                Wenn noetig, deutsche Anfuehrungszeichen „..."  oder  '...'  nehmen.
+
+     Vorschau: Datei speichern und per Doppelklick im Browser oeffnen (F5 = neu laden).
+     ===================================================================== -->
+
+<style>
+:root{
+  --bg:#ececec; --surface:#ffffff; --dark:#1a1a18;
+  --ink:#1d1d1f; --text-2:#6e6e73; --label:#3a3a3c; --on-dark:#f5f4ef;
+  --line:#1d1d1f; --hairline:#d2d2d7; --accent:#fbbf24; --accent-ink:#b45309;
+  --font:'InterApp',-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Arial,sans-serif;
+}
+@font-face{font-family:'InterApp';font-style:normal;font-weight:100 900;font-display:swap;src:url('inter.ttf.ttf') format('truetype')}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+.wrap{max-width:880px;margin:0 auto;padding:28px 22px 56px}
+
+.head{background:var(--dark);background-size:cover;background-position:center;color:var(--on-dark);border-radius:16px;padding:34px 30px;overflow:hidden}
+.head-badge{display:inline-block;background:#ffffff;border:.5px solid #ffffff;border-radius:99px;padding:4px 13px;font-size:11px;letter-spacing:.01em;font-weight:600;color:#1a1a18;margin-bottom:14px}
+.head h1{font-size:clamp(24px,4.2vw,34px);font-weight:600;letter-spacing:-.02em;line-height:1.12}
+.head h1 .hl{color:var(--accent)}
+.head .sub{font-size:13.5px;color:rgba(245,244,239,.62);margin-top:11px;font-style:italic}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch;margin-top:22px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+
+.risklist{display:flex;flex-direction:column;gap:12px}
+.rcard{position:relative;background:var(--surface);border-radius:14px;padding:17px 50px 17px 20px}
+.rcard.real{cursor:pointer}
+.rcard.pinned{box-shadow:inset 0 0 0 1.5px var(--dark)}
+.rtitle{font-size:15px;font-weight:600;line-height:1.25;margin-bottom:4px}
+.rdesc{font-size:12.5px;color:var(--text-2);line-height:1.5}
+.lupe{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid #86868b;color:var(--dark);background:#fff}
+.lupe svg{width:16px;height:16px}
+.rcard.real .lupe{animation:pulse 2.1s ease-in-out infinite}
+.rcard.real:hover .lupe{background:var(--dark);color:#fff}
+.rcard.real.pinned .lupe{animation:none;background:var(--dark);color:#fff}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(26,26,24,.5)}50%{box-shadow:0 0 0 7px rgba(26,26,24,0)}}
+
+.panel{background:var(--surface);border-radius:16px;padding:22px 24px}
+.panel-empty{color:#a1a1a6;font-size:13px;font-style:italic;padding:6px 0 16px}
+.sol-lbl{font-size:13px;color:var(--ink);font-weight:600;margin-bottom:5px}
+.sol-val{font-size:13px;line-height:1.55;color:var(--ink);margin-bottom:17px}
+.sol-val ul{margin:5px 0 0;padding-left:18px}
+.sol-val li{margin-bottom:4px}
+.metric{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--hairline);font-size:13px}
+.metric:last-child{border:none}
+.m-lbl{color:var(--ink);font-weight:600}
+.m-scale{display:flex;gap:11px}
+.m-scale span{color:#c7c7cc}
+.m-scale span.on{color:var(--ink);font-weight:600}
+@keyframes rubber{0%{opacity:0;transform:translateY(14px)}55%{opacity:1;transform:translateY(-4px)}78%{transform:translateY(2px)}100%{transform:translateY(0)}}
+.anim{animation:rubber .55s cubic-bezier(.4,.15,.2,1) both}
+.warnbox{display:none;margin-top:16px;border:1.5px solid #b91c1c;background:rgba(185,28,28,.06);border-radius:12px;padding:13px 15px;font-size:12.5px;line-height:1.5;color:#1d1d1f}
+
+.sources{margin-top:26px;font-size:12px;color:var(--text-2);line-height:1.7;border-top:1px solid var(--hairline);padding-top:16px}
+.sources b{color:var(--label);font-weight:600}
+.sources a{color:#3a3a3c;text-decoration:none}
+.sources a:hover{text-decoration:underline}
+.foot{margin-top:18px;font-size:12px;color:#1d1d1f}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h2 class="sr-only">Interaktive Risikoanalyse 2026: Über die Lupe rechts wird je Risiko ein Lösungsweg angezeigt.</h2>
+
+  <header class="head" id="head">
+    <span class="head-badge" id="cfg-badge"></span>
+    <h1 id="cfg-title"></h1>
+    <p class="sub" id="cfg-sub"></p>
+  </header>
+
+  <div class="grid">
+    <div class="risklist" id="risklist"></div>
+    <div class="panel" id="panel">
+      <div class="panel-empty" id="panel-empty"></div>
+      <div class="sol-row"><div class="sol-lbl">1 · Mögliche Lösung</div><div class="sol-val" id="v-ansatz">—</div></div>
+      <div class="sol-row"><div class="sol-lbl">2 · Planung</div><div class="sol-val" id="v-planung">—</div></div>
+      <div class="sol-row"><div class="sol-lbl">3 · Umsetzung</div><div class="sol-val" id="v-ausf">—</div></div>
+      <div class="metric"><span class="m-lbl">4 · Einfluss</span><span class="m-scale" id="m-impact"></span></div>
+      <div class="metric"><span class="m-lbl">5 · Zeitaufwand</span><span class="m-scale" id="m-zeit"></span></div>
+      <div class="metric"><span class="m-lbl">6 · Finanzieller Aufwand</span><span class="m-scale" id="m-finanz"></span></div>
+      <div class="warnbox" id="v-warnung"></div>
+    </div>
+  </div>
+
+  <div class="sources" id="sources"></div>
+  <div class="foot" id="foot"></div>
+</div>
+
+<script>
+/* =====================================================================
+   DATEN — HIER BEARBEITEN
+   ===================================================================== */
+
+/* --- Kopfbereich der Seite --- */
+const KONFIG = {
+  badge:    "KMU Risikoanalyse 2026",
+  banner_bild: "banner.jpg.jpg",   // Bild HINTER dem Kopftext; Datei muss NEBEN dieser HTML liegen. ""  = kein Bild
+  titel:    "Strukturelle Herausforderungen — und wie man sie ",
+  titel_gold: "in den Griff bekommt.",   // dieser Teil erscheint in Gold
+  unterzeile: "Wo andere Gefahren sehen, entstehen auch Chancen — Insolvenzen von Wettbewerbern setzen Fachkräfte, Kunden und KnowHow frei.",
+  leer_hinweis: "Noch keine Lösung gewählt — Lupe links anklicken.",
+  kontakt_text: "Lassen Sie uns zusammensetzen, wenn das Thema Sie interessiert.",   // erscheint bei den Teaser-Risiken
+  fusszeile: "© 2026 Jens Meyer · jensmeyer1974@icloud.com"
+};
+
+/* --- Die Risiken ---
+   "loesung" = true  -> echte Lösung (Lupe pulsiert).  Felder ansatz/planung/ausfuehrung/impact/zeit/finanz ausfüllen.
+   "loesung" = false -> Teaser. Es genügen titel + risiko. Beim Klick erscheint der Kontakt-Hinweis. */
+const RISIKEN = [
+
+  {
+    loesung: true,
+    titel: "Inhaberabhängigkeit & Wissensabfluss",
+    risiko: "Viele KMU hängen stark vom Inhaber ab. Steckt das Wissen in einem Kopf, stehen Wachstum, Urlaub und Nachfolge auf der Kippe.",
+    ansatz: "Den Inhaber aus dem Tagesgeschäft lösen: Entscheidungen, Wissen und Verantwortung auf belastbare Strukturen verteilen.",
+    planung: [
+      "Kritische Inhaber-Aufgaben und Alleinwissen identifizieren",
+      "Verantwortlichkeiten und Vertretungen klar zuordnen",
+      "Routine-Entscheidungen an Regeln und Team delegieren"
+    ],
+    ausfuehrung: [
+      "Wissens- und Prozesslandkarte aufnehmen",
+      "Schlüsselprozesse dokumentieren und übergeben",
+      "Wöchentliches Steuerungsformat statt Bauchentscheidung etablieren"
+    ],
+    impact: "Hoch", zeit: "Mittel", finanz: "Niedrig"
+  },
+
+  {
+    loesung: true,
+    titel: "Digitalisierungs- & KI-Rückstand",
+    risiko: "Erst ein Teil der Firmen nutzt KI aktiv, viele mit veralteten ERP-Systemen. Wer keine Digital- und KI-Strategie hat, fällt strukturell zurück.",
+    warnung: "KI wird jede Branche verändern — auch Ihre. Auf Dauer bleiben nur Gewinner und Verlierer. Treffen Sie die Entscheidung, bevor der Wettbewerb sie für Sie trifft.",   // roter Hinweis-Kasten; "" laesst ihn weg
+    ansatz: "Statt Digitalisierung „irgendwann“: mit wenigen, messbaren KI-Anwendungen dort starten, wo sie sofort Zeit und Kosten sparen.",
+    planung: [
+      "Größte Zeitfresser und manuelle Routinen identifizieren",
+      "2–3 Anwendungsfälle mit klarem Nutzen auswählen",
+      "Datenschutz und Kompetenzaufbau von Anfang an mitdenken"
+    ],
+    ausfuehrung: [
+      "Prozesse mit hohem manuellem Aufwand erfassen",
+      "Pilot in einem Bereich aufsetzen (z. B. Angebote, Kundenservice)",
+      "Ergebnis messen, dann ausrollen und Team schulen"
+    ],
+    impact: "Hoch", zeit: "Mittel", finanz: "Mittel"
+  },
+
+  {
+    loesung: true,
+    titel: "Arbeitskosten & Lohnstückkosten",
+    risiko: "Die Arbeitskosten liegen deutlich über dem EU-Schnitt, die Lohnstückkosten der Industrie spürbar über dem internationalen Niveau. Ohne Produktivitätsplus schwindet die Wettbewerbsfähigkeit.",
+    ansatz: "Nicht an den Löhnen ansetzen, sondern an der Produktivität: dieselbe Leistung mit weniger Reibung und Aufwand erbringen.",
+    planung: [
+      "Größte Produktivitäts- und Zeitverluste sichtbar machen",
+      "Wenige Hebel mit dem besten Aufwand-Wirkung-Verhältnis priorisieren",
+      "Automatisierung und klare Abläufe gezielt einsetzen"
+    ],
+    ausfuehrung: [
+      "Kennzahlen je Bereich und Prozess erheben",
+      "Engpässe und Doppelarbeit abstellen",
+      "Standardabläufe einführen und Wirkung messen"
+    ],
+    impact: "Hoch", zeit: "Mittel", finanz: "Niedrig"
+  },
+
+  {
+    loesung: false,
+    titel: "Energie",
+    risiko: "Hohe, volatile Energiepreise zählen zu den größten Risiken im Mittelstand und machen Kalkulation und Angebote unsicher."
+  },
+
+  {
+    loesung: false,
+    titel: "Bürokratie & Regulierung",
+    risiko: "Bürokratie gilt als Top-Risiko des Mittelstands. Nachweis- und Dokumentationspflichten binden Kapazität, die im Kerngeschäft fehlt."
+  },
+
+  {
+    loesung: false,
+    titel: "Fachkräftemangel",
+    risiko: "Der Fachkräftemangel trifft einen Großteil der KMU. Offene Schlüsselstellen bremsen Aufträge, Qualität und Wachstum."
+  },
+
+  {
+    loesung: false,
+    titel: "Lieferketten- & China-Abhängigkeit",
+    risiko: "Einzelquellen bei kritischen Vorprodukten – oft aus China – ohne Fallback. Ein Ausfall legt die Produktion still."
+  },
+
+  {
+    loesung: false,
+    titel: "Zinslast & Liquidität",
+    risiko: "Viele KMU halten ihre Liquiditätsreserven für unzureichend. Anschlussfinanzierungen zu höheren Zinsen verengen den Spielraum."
+  },
+
+  {
+    loesung: false,
+    titel: "Cyber-Risiken & NIS2-Haftung",
+    risiko: "Mit NIS2 haftet die Geschäftsführung persönlich; Vorfälle sind kurzfristig zu melden, bei empfindlichen Bußgeldern. Viele KMU sind darauf nicht vorbereitet."
+  }
+
+];
+
+/* --- Quellen ---  je Eintrag: anzeige = sichtbarer Text, url = Link --- */
+const QUELLEN = [
+  { anzeige: "ifo Institut – Konjunkturprognose 2026", url: "https://www.ifo.de/en/press-release/2025-12-11/ifo-institute-sees-growth-germany-2026" },
+  { anzeige: "NRW.BANK – KMU-Risiko-Report Mittelstand 2026", url: "https://www.nrwbank.de/de/unternehmen/nrw-bank-innovationspartner/aktuelles/kmu-risiko-report-mittelstand-2026" },
+  { anzeige: "Bundesverband IT-Mittelstand – NIS2 & Cyber Resilience Act", url: "https://bitmi.de/nis2-und-cyber-resilience-act-dem-mittelstand-fehlen-die-security-fachkraefte-und-wie-gefoerderte-weiterbildung-die-luecke-schliesst/" },
+  { anzeige: "Statistisches Bundesamt – Arbeitskosten", url: "https://www.destatis.de/DE/Themen/Arbeit/Arbeitskosten-Lohnnebenkosten/_inhalt.html" },
+  { anzeige: "IW Köln – Lohnstückkosten der Industrie", url: "https://www.iwkoeln.de/presse/pressemitteilungen/christoph-schroeder-deutsche-industrie-22-prozent-teurer-als-auslaendische-konkurrenz.html" },
+  { anzeige: "DIHK – Digitalisierungsumfrage 2026 (KI im Mittelstand)", url: "https://www.dihk.de/de/newsroom/digitalisierung-2026-unternehmen-halten-kurs-163290" }
+];
+
+/* =====================================================================
+   AB HIER NICHTS MEHR AENDERN  —  das Layout baut sich von selbst.
+   ===================================================================== */
+const LUPE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg>';
+const SKALA = ["Niedrig","Mittel","Hoch"];
+let pinned = null;
+
+document.getElementById("cfg-badge").textContent = KONFIG.badge;
+document.getElementById("cfg-title").innerHTML = escapeHtml(KONFIG.titel) + '<span class="hl">' + escapeHtml(KONFIG.titel_gold) + '</span>';
+document.getElementById("cfg-sub").textContent = KONFIG.unterzeile;
+if(KONFIG.banner_bild){document.getElementById("head").style.backgroundImage="linear-gradient(90deg,rgba(12,15,20,.88),rgba(12,15,20,.55) 62%,rgba(12,15,20,.42)),url('"+KONFIG.banner_bild+"')";}
+document.getElementById("panel-empty").textContent = KONFIG.leer_hinweis;
+document.getElementById("foot").innerHTML = KONFIG.fusszeile.replace(/(\S+@\S+\.\S+)/, '<a href="mailto:$1" style="color:#3a3a3c;text-decoration:none;font:inherit;font-size:inherit">$1</a>');
+
+function escapeHtml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function paint(id,val){document.getElementById(id).innerHTML = SKALA.map(s=>'<span class="'+(val&&s===val?'on':'')+'">'+s+'</span>').join("");}
+function clearScales(){paint("m-impact",null);paint("m-zeit",null);paint("m-finanz",null);}
+/* Waechter-Variable: rendert nur neu, wenn sich der Inhalt wirklich aendert -> kein Flackern beim schnellen Hovern. */
+let currentRef=null;
+function show(r){
+  if(r===currentRef) return;
+  currentRef=r;
+  document.getElementById("panel-empty").style.display="none";
+  const a=document.getElementById("v-ansatz"), pl=document.getElementById("v-planung"), xf=document.getElementById("v-ausf");
+  if(r.loesung){
+    a.textContent=r.ansatz;
+    pl.innerHTML="<ul>"+(r.planung||[]).map(x=>"<li>"+escapeHtml(x)+"</li>").join("")+"</ul>";
+    xf.innerHTML="<ul>"+(r.ausfuehrung||[]).map(x=>"<li>"+escapeHtml(x)+"</li>").join("")+"</ul>";
+    paint("m-impact",r.impact); paint("m-zeit",r.zeit); paint("m-finanz",r.finanz);
+  }else{
+    a.textContent=KONFIG.kontakt_text; pl.textContent="—"; xf.textContent="—"; clearScales();
+  }
+  const wb=document.getElementById("v-warnung");
+  if(r.loesung && r.warnung){ wb.textContent=r.warnung; wb.style.display="block"; anim(wb); }
+  else{ wb.style.display="none"; }
+  anim(a); anim(pl); anim(xf);
+}
+function anim(el){el.classList.remove("anim");void el.offsetWidth;el.classList.add("anim");}
+function clearSol(){
+  currentRef=null;
+  document.getElementById("v-ansatz").textContent="—";
+  document.getElementById("v-planung").textContent="—";
+  document.getElementById("v-ausf").textContent="—";
+  document.getElementById("v-warnung").style.display="none";
+  clearScales();
+  if(pinned===null) document.getElementById("panel-empty").style.display="block";
+}
+
+const list=document.getElementById("risklist");
+RISIKEN.forEach((r,i)=>{
+  const c=document.createElement("div");
+  c.className="rcard"+(r.loesung?" real":"");
+  c.innerHTML='<div class="rtitle">'+escapeHtml(r.titel)+'</div><div class="rdesc">'+escapeHtml(r.risiko)+'</div><div class="lupe">'+LUPE_SVG+'</div>';
+  const lupe=c.querySelector(".lupe");
+  if(r.loesung){
+    lupe.addEventListener("mouseenter",()=>show(r));
+    lupe.addEventListener("mouseleave",()=>{ pinned!==null ? show(RISIKEN[pinned]) : clearSol(); });
+  }
+  lupe.addEventListener("click",()=>{
+    document.querySelectorAll(".rcard").forEach(x=>x.classList.remove("pinned"));
+    if(pinned===i){ pinned=null; clearSol(); }
+    else{ pinned=i; c.classList.add("pinned"); show(r); }
+  });
+  list.appendChild(c);
+});
+clearScales();
+
+document.getElementById("sources").innerHTML =
+  "<b>Quellen:</b> " + QUELLEN.map(q=>'<a href="'+q.url+'" target="_blank" rel="noopener">'+escapeHtml(q.anzeige)+'</a>').join(" · ");
+</script>
+</body>
+</html>
